@@ -1,0 +1,86 @@
+/* Cuenta de cliente: ingreso, registro, verificación y panel */
+.acc{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.acc-visual{position:relative;overflow:hidden;background:var(--green);color:#fff;min-height:100%}
+.acc-visual picture,.acc-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.acc-visual img{animation:hero-zoom 3s var(--ease) both}
+.acc-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,30,24,.15),rgba(18,30,24,.1) 45%,rgba(18,30,24,.78))}
+.acc-visual-text{position:absolute;z-index:1;left:clamp(28px,5vw,64px);right:clamp(28px,5vw,64px);bottom:clamp(32px,6vh,64px)}
+.acc-visual-text p{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.2;max-width:18em;margin:0;color:#fff}
+.acc-visual-text p::before{content:"";display:block;width:44px;height:1px;background:var(--sand);margin-bottom:20px}
+@keyframes hero-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.acc-main{display:flex;flex-direction:column;padding:clamp(24px,4vw,48px) clamp(24px,6vw,88px) 48px;min-width:0}
+.acc-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(40px,9vh,96px)}
+.acc-top .logo{color:var(--green)}
+.view{width:100%;max-width:440px;margin:0 auto auto;animation:view-in .6s var(--ease)}
+@keyframes view-in{from{opacity:0;transform:translateY(14px)}}
+.view h1{font-size:clamp(2.4rem,4vw,3.2rem);margin-bottom:12px;line-height:1.05}
+.view h1:focus{outline:none}
+.view>p.muted{margin-bottom:28px}
+.msg:empty{display:none}
+.forgot{margin:-6px 0 20px;text-align:right}
+.signup-cta{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);text-align:center}
+.signup-copy{font-family:var(--serif);font-size:1.35rem;line-height:1.3;color:var(--green);margin:0 auto 18px;max-width:20em}
+.switch{margin:24px 0 0;text-align:center;font-size:.95rem;color:var(--muted-text)}
+.mail-art{width:72px;height:72px;border-radius:50%;background:var(--surface);display:grid;place-items:center;margin-bottom:24px}
+.mail-art svg{width:34px;height:34px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linejoin:round}
+.sent-text{font-size:1.05rem}
+.verify-email{padding:14px 16px;background:var(--surface);border-radius:var(--r-sm);font-size:.95rem;margin-bottom:20px;word-break:break-word}
+.done-actions{display:grid;gap:10px;margin-top:8px}
+#v-sent .btn{margin-top:8px}
+
+/* Panel */
+.panel{min-height:100vh;background:var(--bg)}
+.p-nav{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.p-nav-in{max-width:1120px;margin:0 auto;padding:14px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.p-nav .logo{color:var(--green)}
+.p-nav nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);font-size:.94rem}
+.p-nav nav a{text-decoration:none}
+.p-nav nav a:hover{text-decoration:underline}
+.p-main{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--gutter) 96px}
+.p-hello{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line-strong)}
+.p-hello h1{font-size:clamp(2.8rem,6vw,4.8rem);margin-bottom:14px}
+.p-hello .lead{margin:0;color:var(--muted-text)}
+.p-cta{justify-self:end}
+.p-list{padding:clamp(40px,5vw,64px) 0}
+.p-list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.p-list-head h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.p-list-head p{margin:0}
+.bk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:26px 28px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;animation:view-in .6s var(--ease) both}
+.bk:nth-child(2){animation-delay:.06s}.bk:nth-child(3){animation-delay:.12s}.bk:nth-child(n+4){animation-delay:.18s}
+.bk.is-cancelada{background:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.bk-dates{font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1.15;color:var(--green);margin:0 0 6px}
+.bk-meta{margin:0;font-size:.9rem;color:var(--muted-text)}
+.bk-money{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:.9rem}
+.bk-money dt{color:var(--muted-text)}
+.bk-money dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.bk-money .t{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+.bk .chip{justify-self:end}
+.empty{padding:40px 32px;border-radius:var(--r);background:var(--surface);text-align:center}
+.empty h3{font-size:1.8rem;margin-bottom:8px}
+.empty p{color:var(--muted-text);max-width:30em;margin:0 auto 20px}
+.p-help{padding:clamp(32px,4vw,48px);border-radius:var(--r-lg);background:var(--green);color:rgba(247,245,239,.9)}
+.p-help h2{color:#fff;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:20px}
+.p-help ol{margin:0 0 24px;padding-left:1.3em;display:grid;gap:10px;max-width:44em}
+.p-help li::marker{color:var(--sand);font-family:var(--serif);font-size:1.15em}
+.p-help .btn{--b:transparent;--f:#fff;border-color:rgba(255,255,255,.5)}
+.p-help .btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+@media (max-width:900px){
+  .acc{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .acc-visual{min-height:200px;height:30vh}
+  .acc-visual-text p{font-size:1.35rem}
+  .acc-top{margin-bottom:36px}
+  .p-hello{grid-template-columns:1fr}
+  .p-cta{justify-self:start}
+  .bk{grid-template-columns:1fr auto}
+  .bk-money{grid-column:1/-1;grid-row:2}
+  .bk .chip{grid-column:2;grid-row:1;align-self:start}
+}
+@media (max-width:560px){
+  .acc-visual{height:180px;min-height:0}
+  .acc-visual-text{display:none}
+  .p-nav nav a{display:none}
+  .bk{padding:22px 20px;grid-template-columns:1fr}
+  .bk .chip{grid-column:1;grid-row:auto;justify-self:start}
+  .bk-money{grid-row:auto}
+}

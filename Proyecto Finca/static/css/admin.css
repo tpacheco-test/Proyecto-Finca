@@ -1,0 +1,102 @@
+/* Panel de administración */
+.a-login{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--green) url("/static/img/finca-01-1600.webp") center/cover;position:relative;isolation:isolate}
+.a-login::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(23,38,31,.86)}
+.a-login-card{width:min(420px,100%);background:var(--bg);border-radius:var(--r-lg);padding:clamp(28px,5vw,44px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:dlg-in .6s var(--ease)}
+.a-login-card .logo{color:var(--green);display:inline-block;margin-bottom:22px}
+.a-login-card h1{font-size:2.1rem;margin-bottom:24px}
+.a-login-foot{text-align:center;margin:18px 0 0}
+.msg:empty{display:none}
+
+.a-app{min-height:100vh;background:var(--bg)}
+.a-top{background:var(--green);color:var(--bg);position:sticky;top:0;z-index:20}
+.a-top-in{max-width:1400px;margin:0 auto;padding:10px var(--gutter);display:flex;align-items:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}
+.a-top .logo{color:#fff}
+.a-tabs{display:flex;gap:4px;margin-right:auto}
+.a-tabs button{min-height:44px;padding:0 18px;border:0;border-radius:var(--pill);background:transparent;color:rgba(247,245,239,.78);font:500 .95rem var(--sans);cursor:pointer;transition:all .3s var(--ease)}
+.a-tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.a-tabs button[aria-selected=true]{background:var(--bg);color:var(--green)}
+.a-top-actions{display:flex;align-items:center;gap:16px}
+.a-link{color:rgba(247,245,239,.85);font-size:.92rem}
+.a-top :focus-visible{outline-color:#fff}
+.a-main{max-width:1400px;margin:0 auto;padding:clamp(24px,3vw,40px) var(--gutter) 80px}
+
+.a-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);border-top:3px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1;color:var(--green);font-variant-numeric:lining-nums}
+.stat span{font-size:.88rem;color:var(--muted-text);overflow-wrap:anywhere}
+.stat.pendiente{border-top-color:#D7B47F}
+.stat.confirmada{border-top-color:var(--green-2)}
+.stat.cancelada{border-top-color:#BDBBB2}
+.stat.mail b{font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.4;padding:6px 0 4px}
+.stat.mail.ok{border-top-color:var(--ok)}
+.stat.mail.bad{border-top-color:var(--bad)}
+#mailbox .note{align-items:center;justify-content:space-between;flex-wrap:wrap}
+.a-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:8px 0 18px}
+.a-bar p{margin:0}
+.a-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start}
+.a-card{background:#fff;border-radius:var(--r-lg);padding:clamp(18px,2.4vw,28px);box-shadow:var(--shadow)}
+
+/* Calendario administrativo */
+.cal-admin{--cell:clamp(48px,6.2vw,72px)}
+.cal-admin .day span{width:calc(100% - 4px);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cal-admin .day small{display:block;max-width:100%;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;font-weight:500}
+.cal-admin .day.libre:hover span{background:rgba(82,108,88,.12)}
+.cal-admin .day.confirmada span{background:var(--green-2);color:#fff}
+.cal-admin .day.pendiente span{background:#E2C9A2;color:#3E2B12}
+.cal-admin .day.bloq span{background:#8D8E84;color:#fff}
+.cal-admin .day.is-start span,.cal-admin .day.in-range span,.cal-admin .day.is-end span{background:var(--green);color:#fff}
+.cal-admin .day.in-range::before,.cal-admin .day.is-start::before,.cal-admin .day.is-end::before{display:none}
+.cal-admin .day.pasada span{color:#A9A99F}
+.cal-admin .day.pasada.confirmada span,.cal-admin .day.pasada.pendiente span,.cal-admin .day.pasada.bloq span{opacity:.55}
+
+/* Lista */
+.a-list h2{font-size:1.8rem;margin:0 0 12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;padding:14px 16px;margin:0 0 8px;border:0;border-radius:var(--r);background:#fff;box-shadow:0 1px 2px rgba(38,63,53,.06);font:inherit;color:inherit;cursor:pointer;border-left:3px solid var(--line-strong);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.item:hover{transform:translateX(2px);box-shadow:var(--shadow)}
+.item strong{font-weight:600}
+.item .when{grid-column:1;font-size:.9rem;color:var(--muted-text)}
+.item .what{grid-column:1/-1;font-size:.85rem;color:var(--muted-text)}
+.item .chip{grid-row:1/3;grid-column:2;align-self:start}
+.item.pendiente{border-left-color:#D7B47F}
+.item.confirmada{border-left-color:var(--green-2)}
+.item.bloq{border-left-color:#8D8E84}
+.item.cancelada{opacity:.75}
+.a-list details{margin-top:18px}
+.a-list summary{cursor:pointer;padding:10px 0;font-weight:500;color:var(--green)}
+.a-list .empty-list{padding:20px;border-radius:var(--r);background:var(--surface);color:var(--muted-text);font-size:.95rem}
+
+/* Precios */
+.a-prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.a-prices h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:12px}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-bottom:8px}
+
+/* Diálogo */
+.a-form{padding:clamp(22px,3vw,32px)}
+.a-form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.a-form-head h2{font-size:1.9rem}
+.a-x{width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);display:grid;place-items:center;cursor:pointer}
+.a-x:hover{background:var(--surface)}
+.a-origin{margin:0 0 18px;color:var(--muted-text)}
+.a-origin:empty{display:none}
+.override{padding:12px 14px;border-radius:var(--r-sm);background:var(--warn-bg)}
+.a-sum{margin:4px 0 18px}
+.a-sum:empty{display:none}
+.a-sum .summary{padding:16px;background:#fff;border-radius:var(--r-sm)}
+.a-form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.a-danger{--f:var(--bad);border-color:rgba(155,61,44,.35)}
+.a-danger:hover{background:var(--bad-bg);border-color:var(--bad)}
+
+@media (max-width:1080px){
+  .a-grid{grid-template-columns:1fr}
+  .a-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-prices{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .a-top-in{gap:8px 14px}
+  .a-tabs{order:3;width:100%;margin-right:0}
+  .a-tabs button{flex:1}
+  .a-top-actions{margin-left:auto}
+  .cal-admin{--cell:46px}
+  .cal-admin .day small{display:none}
+  .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

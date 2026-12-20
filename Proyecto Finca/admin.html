@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Administración | Ayres de Mis Viejos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#263F35">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="/static/css/base.css?v=4">
+<link rel="stylesheet" href="/static/css/admin.css?v=4">
+<script type="module" src="/static/js/admin.js?v=4"></script>
+</head>
+<body>
+<main class="a-login" id="login" hidden>
+  <form id="lform" class="a-login-card" novalidate>
+    <a class="logo" href="/">Ayres de Mis Viejos</a>
+    <h1>Administración de reservas</h1>
+    <div class="msg" aria-live="polite"></div>
+    <label class="field"><span>Usuario</span><input name="user" autocomplete="username" required maxlength="100"></label>
+    <label class="field"><span>Contraseña</span><span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="button" class="pw-toggle" aria-pressed="false">Mostrar</button></span></label>
+    <button class="btn btn-block" type="submit">Ingresar</button>
+    <p class="a-login-foot"><a class="link small" href="/">Volver al sitio</a></p>
+  </form>
+</main>
+
+<div class="a-app" id="admin" hidden>
+  <header class="a-top">
+    <div class="a-top-in">
+      <a class="logo" href="/admin">Ayres de Mis Viejos</a>
+      <nav class="a-tabs" role="tablist" aria-label="Secciones de administración">
+        <button type="button" role="tab" id="tab-cal" aria-controls="t-cal" aria-selected="true" data-tab="cal">Calendario</button>
+        <button type="button" role="tab" id="tab-pr" aria-controls="t-pr" aria-selected="false" data-tab="pr" tabindex="-1">Precios</button>
+      </nav>
+      <div class="a-top-actions"><a class="a-link" href="/" target="_blank" rel="noopener">Ver sitio</a><button type="button" class="btn btn-sm btn-outline-light" id="logout">Salir</button></div>
+    </div>
+  </header>
+
+  <main class="a-main">
+    <section id="t-cal" role="tabpanel" aria-labelledby="tab-cal">
+      <div class="a-stats" id="stats" aria-live="polite"></div>
+      <div id="mailbox"></div>
+      <div class="a-bar">
+        <button class="btn" type="button" id="new">Nueva reserva o bloqueo</button>
+        <p class="small muted">Tocá la fecha de ingreso y luego la de salida en el calendario, o un día ocupado para ver su reserva.</p>
+      </div>
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="cal cal-admin" id="acal"><p class="muted">Cargando calendario…</p></div>
+          <ul class="legend" aria-label="Referencias">
+            <li><i class="l-libre"></i>Disponible</li><li><i class="l-conf"></i>Confirmada</li><li><i class="l-pend"></i>Pendiente</li><li><i class="l-bloq"></i>Bloqueo</li>
+          </ul>
+        </div>
+        <div class="a-list" id="list"></div>
+      </div>
+    </section>
+
+    <section id="t-pr" role="tabpanel" aria-labelledby="tab-pr" hidden>
+      <div class="a-prices">
+        <div>
+          <h2>Precios por noche</h2>
+          <p class="muted">Se actualizan al instante en el sitio público. Las reservas ya cargadas conservan su precio.</p>
+        </div>
+        <form id="prform" class="a-card" novalidate>
+          <div id="prices" class="price-grid"></div>
+          <button class="btn" type="submit">Guardar precios</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="bform" class="a-form" novalidate>
+    <div class="a-form-head">
+      <h2 id="dlg-title">Reserva</h2>
+      <button type="button" class="a-x" id="close" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="a-origin small" id="origin"></p>
+    <div class="row2">
+      <label class="field"><span>Tipo</span><select name="kind"><option value="reserva">Reserva de cliente</option><option value="bloqueo">Bloqueo de fechas</option></select></label>
+      <label class="field"><span>Estado</span><select name="status"><option value="confirmada">Confirmada</option><option value="pendiente">Pendiente</option><option value="cancelada">Cancelada</option></select></label>
+    </div>
+    <div class="guestf">
+      <label class="field"><span>Nombre y apellido</span><input name="name" maxlength="100"></label>
+      <div class="row2">
+        <label class="field"><span>Teléfono</span><input name="phone" type="tel" maxlength="30"></label>
+        <label class="field"><span>Personas</span><select name="people"></select></label>
+      </div>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Ingreso</span><input name="start" type="date" required></label>
+      <label class="field"><span>Salida</span><input name="end" type="date" required></label>
+    </div>
+    <label class="field"><span>Observaciones internas</span><textarea name="notes" maxlength="500"></textarea><small>Solo las ve la administración.</small></label>
+    <label class="check override" hidden><input type="checkbox" name="override_notice"><span><strong>Excepción administrativa:</strong> registrar esta reserva con menos de 24 horas de anticipación al ingreso. Queda registrada.</span></label>
+    <div id="asum" class="a-sum" aria-live="polite"></div>
+    <div class="a-form-actions">
+      <button class="btn" type="submit">Guardar</button>
+      <button type="button" class="btn btn-ghost a-danger" id="cancelb">Cancelar reserva</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

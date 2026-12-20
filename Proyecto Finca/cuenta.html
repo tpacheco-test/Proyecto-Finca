@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu cuenta | Ayres de Mis Viejos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#263F35">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="/static/css/base.css?v=4">
+<link rel="stylesheet" href="/static/css/account.css?v=4">
+<script type="module" src="/static/js/account.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Ingreso, registro y verificación -->
+<div class="acc" id="auth" hidden>
+  <aside class="acc-visual" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="/static/img/finca-03-800.webp 800w, /static/img/finca-03-1600.webp 1600w" sizes="50vw">
+      <img src="/static/img/finca-03.jpg" width="1800" height="912" alt="">
+    </picture>
+    <div class="acc-visual-text">
+      <p>Un pequeño paso para empezar a disfrutar tu próxima estadía en Ayres de Mis Viejos.</p>
+    </div>
+  </aside>
+  <main class="acc-main" id="contenido">
+    <header class="acc-top">
+      <a class="logo" href="/">Ayres de Mis Viejos</a>
+      <a class="link small" href="/">Volver al sitio</a>
+    </header>
+
+    <section class="view" id="v-login" hidden aria-labelledby="t-login">
+      <h1 id="t-login">Ingresá a tu cuenta</h1>
+      <p class="muted">Con tu cuenta podés solicitar reservas online y seguir su estado.</p>
+      <div class="msg" aria-live="polite"></div>
+      <form id="f-login" novalidate>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+        <label class="field"><span>Contraseña</span><span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="pw-toggle" aria-pressed="false">Mostrar</button></span></label>
+        <p class="forgot"><a class="link small" href="/recuperar">¿Olvidaste tu contraseña?</a></p>
+        <button class="btn btn-block" type="submit">Ingresar</button>
+      </form>
+      <div class="signup-cta">
+        <p class="signup-copy">Registrate gratis para consultar disponibilidad y realizar tu reserva online de manera segura.</p>
+        <a class="btn btn-ghost btn-block" href="/registro" data-keep>Crear cuenta gratis</a>
+      </div>
+    </section>
+
+    <section class="view" id="v-register" hidden aria-labelledby="t-register">
+      <h1 id="t-register">Creá tu cuenta gratis</h1>
+      <p class="muted">Registrate gratis para consultar disponibilidad y realizar tu reserva online de manera segura.</p>
+      <div class="msg" aria-live="polite"></div>
+      <form id="f-register" novalidate>
+        <div class="row2">
+          <label class="field"><span>Nombre</span><input name="first_name" autocomplete="given-name" required maxlength="60"></label>
+          <label class="field"><span>Apellido</span><input name="last_name" autocomplete="family-name" required maxlength="60"></label>
+        </div>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small>Te vamos a enviar un enlace para verificarlo.</small></label>
+        <label class="field"><span>Contraseña</span><span class="pw-wrap"><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="pw-rules"><button type="button" class="pw-toggle" aria-pressed="false">Mostrar</button></span></label>
+        <ul class="rules-live" id="pw-rules" aria-live="polite">
+          <li data-rule="len">Al menos 8 caracteres</li>
+          <li data-rule="mix">Letras y números</li>
+          <li data-rule="same">Las dos contraseñas coinciden</li>
+        </ul>
+        <label class="field"><span>Repetí la contraseña</span><input name="password2" type="password" autocomplete="new-password" required maxlength="128"></label>
+        <button class="btn btn-block" type="submit">Crear cuenta gratis</button>
+      </form>
+      <p class="switch">¿Ya tenés una cuenta? <a class="link" href="/ingresar" data-keep>Ingresá</a></p>
+    </section>
+
+    <section class="view" id="v-sent" hidden aria-labelledby="t-sent">
+      <div class="mail-art" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="16" width="48" height="34" rx="6"/><path d="m10 20 22 16 22-16"/></svg></div>
+      <h1 id="t-sent" tabindex="-1">Revisá tu correo</h1>
+      <div class="msg" aria-live="polite"></div>
+      <p class="sent-text"></p>
+      <p class="muted small">El enlace vence en 24 horas. Si no lo ves, buscá en la carpeta de spam o promociones.</p>
+      <button class="btn btn-ghost btn-block" type="button" id="b-resend">Reenviar correo de verificación</button>
+      <p class="switch"><a class="link" href="/ingresar" data-keep>Ir a ingresar</a></p>
+    </section>
+
+    <section class="view" id="v-verify" hidden aria-labelledby="t-verify">
+      <h1 id="t-verify" tabindex="-1">Activá tu cuenta</h1>
+      <div class="msg" aria-live="polite"><p class="muted">Comprobando el enlace…</p></div>
+      <form id="f-verify" hidden novalidate>
+        <p class="verify-email"></p>
+        <label class="field"><span>Contraseña</span><span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="pw-toggle" aria-pressed="false">Mostrar</button></span><small>Es la contraseña que elegiste al registrarte. La pedimos para confirmar que sos vos.</small></label>
+        <button class="btn btn-block" type="submit">Verificar mi correo electrónico</button>
+      </form>
+      <form id="f-resend" hidden novalidate>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <button class="btn btn-block" type="submit">Enviar un enlace nuevo</button>
+      </form>
+      <div class="done-actions" hidden>
+        <a class="btn btn-block" href="/#reservar">Reservar ahora</a>
+        <a class="btn btn-ghost btn-block" href="/mi-cuenta">Ir a mi cuenta</a>
+      </div>
+    </section>
+
+    <section class="view" id="v-forgot" hidden aria-labelledby="t-forgot">
+      <h1 id="t-forgot">Recuperá tu contraseña</h1>
+      <p class="muted">Escribí el correo de tu cuenta y te enviamos un enlace para crear una nueva.</p>
+      <div class="msg" aria-live="polite"></div>
+      <form id="f-forgot" novalidate>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+        <button class="btn btn-block" type="submit">Enviar enlace</button>
+      </form>
+      <p class="switch"><a class="link" href="/ingresar">Volver a ingresar</a></p>
+    </section>
+
+    <section class="view" id="v-reset" hidden aria-labelledby="t-reset">
+      <h1 id="t-reset">Creá una nueva contraseña</h1>
+      <div class="msg" aria-live="polite"></div>
+      <form id="f-reset" novalidate>
+        <label class="field"><span>Nueva contraseña</span><span class="pw-wrap"><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button type="button" class="pw-toggle" aria-pressed="false">Mostrar</button></span><small>Al menos 8 caracteres, con letras y números.</small></label>
+        <label class="field"><span>Repetí la contraseña</span><input name="password2" type="password" autocomplete="new-password" required maxlength="128"></label>
+        <button class="btn btn-block" type="submit">Guardar contraseña</button>
+      </form>
+      <div class="done-actions" hidden>
+        <a class="btn btn-block" href="/#reservar">Reservar ahora</a>
+        <a class="btn btn-ghost btn-block" href="/mi-cuenta">Ir a mi cuenta</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Panel del cliente -->
+<div class="panel" id="panel" hidden>
+  <header class="p-nav">
+    <div class="p-nav-in">
+      <a class="logo" href="/">Ayres de Mis Viejos</a>
+      <nav aria-label="Cuenta"><a href="/">Ver la finca</a><a href="/#reservar">Reservar</a><button type="button" class="btn btn-sm btn-ghost" id="b-logout">Cerrar sesión</button></nav>
+    </div>
+  </header>
+  <main class="p-main" id="contenido-panel">
+    <section class="p-hello">
+      <div>
+        <h1 id="p-title">Hola</h1>
+        <p class="lead">Desde acá podés solicitar una nueva estadía y seguir el estado de tus reservas.</p>
+      </div>
+      <div class="p-cta">
+        <a class="btn" href="/#reservar">Consultar disponibilidad y reservar</a>
+      </div>
+    </section>
+    <section class="p-list" aria-labelledby="t-mine">
+      <div class="p-list-head"><h2 id="t-mine">Mis reservas</h2><p class="muted small" id="p-email"></p></div>
+      <div id="p-bookings"><p class="muted">Cargando tus reservas…</p></div>
+    </section>
+    <section class="p-help">
+      <h2>Cómo se concreta una reserva</h2>
+      <ol>
+        <li>Tu solicitud queda <strong>pendiente de confirmación</strong> y las fechas se apartan.</li>
+        <li>Transferís la seña del 30 % y enviás el comprobante.</li>
+        <li>La administración confirma la reserva y firmás el contrato.</li>
+        <li>El día del ingreso, desde las 13:00, abonás el saldo del 70 %.</li>
+      </ol>
+      <a class="btn btn-sm btn-ghost wa-link" href="#" hidden target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
